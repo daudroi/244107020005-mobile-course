@@ -11,13 +11,13 @@ class AnnouncementModel extends Announcement {
   });
 
   Map<String, dynamic> toMap() => {
-        'id': id,
-        'title': title,
-        'body': body,
-        'date': date,
-        'category': category,
-        'important': important,
-      };
+    'id': id,
+    'title': title,
+    'body': body,
+    'date': date,
+    'category': category,
+    'important': important,
+  };
 
   factory AnnouncementModel.fromMap(Map<String, dynamic> map) {
     return AnnouncementModel(
@@ -31,11 +31,11 @@ class AnnouncementModel extends Announcement {
   }
 
   Announcement toEntity() => Announcement(
-        id: id,
-        title: title,
-        body: body,
-        date: date,
-        category: category,
-        important: important,
-      );
+    id: id,
+    title: title,
+    body: body,
+    date: date,
+    category: category,
+    important: important,
+  );
 }

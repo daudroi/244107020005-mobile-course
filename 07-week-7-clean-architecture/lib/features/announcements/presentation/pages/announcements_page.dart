@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+
 import '../providers/announcement_providers.dart';
 
 class AnnouncementsPage extends ConsumerWidget {
@@ -10,9 +11,7 @@ class AnnouncementsPage extends ConsumerWidget {
     final state = ref.watch(announcementsProvider);
 
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Pengumuman Kampus'),
-      ),
+      appBar: AppBar(title: const Text('Pengumuman Kampus')),
       body: state.when(
         loading: () => const Center(child: CircularProgressIndicator()),
         error: (err, _) => Center(
@@ -70,8 +69,10 @@ class AnnouncementsPage extends ConsumerWidget {
                       const SizedBox(height: 4),
                       Text(
                         '${ann.category} • ${ann.date}',
-                        style:
-                            const TextStyle(fontSize: 11, color: Colors.grey),
+                        style: const TextStyle(
+                          fontSize: 11,
+                          color: Colors.grey,
+                        ),
                       ),
                     ],
                   ),

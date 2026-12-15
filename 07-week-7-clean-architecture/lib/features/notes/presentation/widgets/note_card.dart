@@ -1,13 +1,10 @@
 import 'package:flutter/material.dart';
+
 import '../../../../core/format.dart';
 import '../../domain/entities/note.dart';
 
 class NoteCard extends StatelessWidget {
-  const NoteCard({
-    super.key,
-    required this.note,
-    required this.onDelete,
-  });
+  const NoteCard({super.key, required this.note, required this.onDelete});
 
   final Note note;
   final VoidCallback onDelete;
@@ -59,9 +56,7 @@ class NoteCard extends StatelessWidget {
             const SizedBox(height: 10),
             Text(
               formatDateTime(note.updatedAt),
-              style: theme.textTheme.bodySmall?.copyWith(
-                color: Colors.grey,
-              ),
+              style: theme.textTheme.bodySmall?.copyWith(color: Colors.grey),
             ),
           ],
         ),

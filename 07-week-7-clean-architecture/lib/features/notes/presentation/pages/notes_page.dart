@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+
 import '../providers/notes_providers.dart';
 import '../widgets/note_card.dart';
 
@@ -48,15 +49,13 @@ class NotesPage extends ConsumerWidget {
               if (title.isEmpty) return;
               Navigator.of(dialogCtx).pop();
               try {
-                await ref.read(notesProvider.notifier).add(
-                      title: title,
-                      body: bodyController.text.trim(),
-                    );
+                await ref
+                    .read(notesProvider.notifier)
+                    .add(title: title, body: bodyController.text.trim());
               } catch (e) {
                 if (context.mounted) {
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(content: Text('Error: $e')),
-                  );
+                  ScaffoldMessenger.of(context)
+                      .showSnackBar(SnackBar(content: Text('Error: $e')));
                 }
               }
             },

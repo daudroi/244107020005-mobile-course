@@ -20,16 +20,13 @@ class FakeNotesNotifier extends NotesNotifier {
 }
 
 void main() {
-  testWidgets('NotesPage menampilkan judul AppBar dan daftar catatan',
-      (tester) async {
+  testWidgets('NotesPage menampilkan judul AppBar dan daftar catatan', (
+    tester,
+  ) async {
     await tester.pumpWidget(
       ProviderScope(
-        overrides: [
-          notesProvider.overrideWith(FakeNotesNotifier.new),
-        ],
-        child: const MaterialApp(
-          home: NotesPage(),
-        ),
+        overrides: [notesProvider.overrideWith(FakeNotesNotifier.new)],
+        child: const MaterialApp(home: NotesPage()),
       ),
     );
     await tester.pump();

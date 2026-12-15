@@ -33,7 +33,7 @@ class AnnouncementRepositoryImpl implements AnnouncementRepository {
 
   @override
   Future<({List<Announcement> announcements, Failure? failure})>
-      fetchAnnouncements() async {
+  fetchAnnouncements() async {
     try {
       final list = _announcements.map((m) => m.toEntity()).toList();
       return (announcements: list, failure: null);

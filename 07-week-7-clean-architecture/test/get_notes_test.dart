@@ -57,21 +57,25 @@ class FakeNoteRepository implements NoteRepository {
 
 void main() {
   group('GetNotes UseCase Test', () {
-    test('GetNotes meneruskan daftar catatan dari repository dengan sukses',
-        () async {
-      final repo = FakeNoteRepository(items: [
-        Note(
-          id: 1,
-          title: 'Arsitektur Bersih',
-          updatedAt: DateTime(2026, 9, 27),
-        ),
-      ]);
-      final result = await GetNotes(repo).call();
+    test(
+      'GetNotes meneruskan daftar catatan dari repository dengan sukses',
+      () async {
+        final repo = FakeNoteRepository(
+          items: [
+            Note(
+              id: 1,
+              title: 'Arsitektur Bersih',
+              updatedAt: DateTime(2026, 9, 27),
+            ),
+          ],
+        );
+        final result = await GetNotes(repo).call();
 
-      expect(result.failure, isNull);
-      expect(result.notes.length, 1);
-      expect(result.notes.first.title, 'Arsitektur Bersih');
-    });
+        expect(result.failure, isNull);
+        expect(result.notes.length, 1);
+        expect(result.notes.first.title, 'Arsitektur Bersih');
+      },
+    );
 
     test('GetNotes meneruskan failure tanpa melempar exception liar', () async {
       final repo = FakeNoteRepository(fail: true);
@@ -95,10 +99,9 @@ void main() {
 
     test('AddNote berhasil menambahkan catatan baru', () async {
       final repo = FakeNoteRepository();
-      final result = await AddNote(repo).call(
-        title: 'Belajar SOLID',
-        body: 'Single Responsibility Principle',
-      );
+      final result = await AddNote(
+        repo,
+      ).call(title: 'Belajar SOLID', body: 'Single Responsibility Principle');
 
       expect(result.failure, isNull);
       expect(result.note?.title, 'Belajar SOLID');
